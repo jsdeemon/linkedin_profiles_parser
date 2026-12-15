@@ -2,10 +2,13 @@ services:
   linkedin-parser:
     build: .
     container_name: linkedin-parser
+    command: sh -c "Xvfb :99 -screen 0 1280x1024x24 -ac & export DISPLAY=:99 && exec python -u app.py"
+    shm_size: '2gb'
     ports:
       - "5000:5000"
     volumes:
       - ./data:/app/data
     environment:
       - TZ=Europe/Moscow
+      - PYTHONUNBUFFERED=1
     restart: unless-stopped
